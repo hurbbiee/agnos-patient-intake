@@ -1,21 +1,11 @@
 import { NextResponse } from "next/server";
 
-import { createEmptyPatientFormData } from "@/lib/patient-form";
-import type { PatientSession } from "@/types/patient";
+import { createEmptyPatientSession } from "@/lib/patient-form";
 
 export async function POST() {
   const sessionId = crypto.randomUUID();
 
-  const now = new Date().toISOString();
-
-  const session: PatientSession = {
-    id: sessionId,
-    status: "active",
-    progress: 0,
-    createdAt: now,
-    updatedAt: now,
-    data: createEmptyPatientFormData(),
-  };
+  const session = createEmptyPatientSession(sessionId);
 
   return NextResponse.json(
     {

@@ -137,6 +137,8 @@ npm run dev
 
 เปิดเว็บที่ [http://localhost:3001](http://localhost:3001)
 
+หน้าแรกเป็น **Demo Portal** สำหรับเลือก Patient View, Staff View และกรอก Session ID โดยไม่ต้องจำ path เอง
+
 ### วิธีทดสอบ realtime
 
 เปิด 2 URL นี้คนละแท็บ:
@@ -156,6 +158,19 @@ npm run dev
 8. Staff จะแสดง `Submitted` และ Progress `100%`
 
 ถ้าเปิด `/patient` ระบบจะสร้าง session ID ใหม่และพาไปยังหน้า form ว่าง ส่วน `patient-001`, `patient-002` และ `patient-003` เป็น session ตัวอย่างที่มี mock data
+
+Staff Detail รองรับ Session ID อื่นด้วย ถึงแม้ ID นั้นจะไม่มีใน mock data โดยหน้าจะเริ่มจากข้อมูลว่างและรอรับ realtime event จาก Patient ที่ใช้ ID เดียวกัน
+
+### Deploy บน Vercel
+
+ก่อน deploy ให้เพิ่ม environment variables เหล่านี้ใน Vercel Project Settings:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_KEY=your-anon-or-publishable-key
+```
+
+ตั้งค่าให้ environment ที่ใช้งาน เช่น Production และ Preview แล้ว redeploy อีกครั้ง ถ้าไม่ได้ตั้งค่า หน้าเว็บจะยังเปิดดู UI ได้พร้อมข้อความแจ้งเตือน แต่ realtime จะไม่ทำงาน
 
 ### Commands ที่ใช้บ่อย
 
@@ -184,7 +199,7 @@ src/
 │   ├── api/patient-sessions/route.ts     # สร้าง session ID
 │   ├── globals.css
 │   ├── layout.tsx
-│   └── page.tsx                          # Redirect ไป /patient
+│   └── page.tsx                          # Demo Portal และตัวเลือก session
 ├── components/
 │   ├── patient/                          # Form, Review, Success, Step UI
 │   ├── staff/                            # Dashboard cards, Status, Progress, Detail
@@ -356,6 +371,8 @@ npm run dev
 
 Open [http://localhost:3001](http://localhost:3001)
 
+The home page is a **Demo Portal** where you can choose Patient View, Staff View, and enter a Session ID without memorizing route paths
+
 ### Testing the realtime flow
 
 Open these URLs in separate browser tabs:
@@ -375,6 +392,19 @@ Then follow this flow:
 8. Staff should display `Submitted` with `100%` progress
 
 Opening `/patient` creates a new session ID and redirects to an empty form. `patient-001`, `patient-002`, and `patient-003` are demo sessions backed by mock data
+
+Staff Detail also supports IDs that are not present in mock data. It starts with an empty patient and waits for realtime events from a Patient page using the same ID
+
+### Deploying to Vercel
+
+Before deploying, add these environment variables in the Vercel Project Settings:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_KEY=your-anon-or-publishable-key
+```
+
+Enable them for the required environments, such as Production and Preview, then redeploy. Without these values the UI will still open with a configuration notice, but realtime communication will be unavailable
 
 ### Useful commands
 
@@ -403,7 +433,7 @@ src/
 │   ├── api/patient-sessions/route.ts     # Generate a session ID
 │   ├── globals.css
 │   ├── layout.tsx
-│   └── page.tsx                          # Redirect to /patient
+│   └── page.tsx                          # Demo Portal and session launcher
 ├── components/
 │   ├── patient/                          # Form, Review, Success, and Step UI
 │   ├── staff/                            # Dashboard cards, Status, Progress, Detail

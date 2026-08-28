@@ -11,6 +11,7 @@ import PatientDetailSection, {
 import ProgressBar from "@/components/staff/progress-bar";
 import StaffHeader from "@/components/staff/staff-header";
 import StatusBadge from "@/components/staff/status-badge";
+import RealtimeNotice from "@/components/shared/realtime-notice";
 
 import type { PatientSession } from "@/types/patient";
 
@@ -21,7 +22,7 @@ interface PatientDetailClientProps {
 export default function PatientDetailClient({
   initialPatient,
 }: PatientDetailClientProps) {
-  const { patient } = useStaffPatientRealtime({
+  const { isRealtimeAvailable, patient } = useStaffPatientRealtime({
     initialPatient,
   });
 
@@ -42,6 +43,19 @@ export default function PatientDetailClient({
         >
           ← Back to patients
         </Link>
+
+        <Link
+          href={`/patient/${encodeURIComponent(patient.id)}`}
+          className="ml-4 text-sm font-medium text-blue-600 transition hover:text-blue-700"
+        >
+          Open matching Patient Form →
+        </Link>
+
+        {!isRealtimeAvailable && (
+          <div className="mt-6">
+            <RealtimeNotice isAvailable={isRealtimeAvailable} />
+          </div>
+        )}
 
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">

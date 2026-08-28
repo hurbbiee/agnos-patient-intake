@@ -54,6 +54,10 @@ export function usePatientRealtime(sessionId: string) {
   useEffect(() => {
     const channel = RealtimeService.createPatientChannel(sessionId);
 
+    if (!channel) {
+      return;
+    }
+
     channel.subscribe((status) => {
       if (status === "SUBSCRIBED") {
         isSubscribedRef.current = true;
@@ -139,6 +143,7 @@ export function usePatientRealtime(sessionId: string) {
   }, [scheduleInactiveStatus, sendStatus]);
 
   return {
+    isRealtimeAvailable: RealtimeService.isConfigured(),
     markActivity,
     restartActivity,
     sendFieldUpdate,

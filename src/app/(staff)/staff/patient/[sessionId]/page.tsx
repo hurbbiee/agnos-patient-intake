@@ -1,7 +1,6 @@
-import { notFound } from "next/navigation";
-
 import PatientDetailClient from "@/components/staff/patient-detail-client";
 import { getMockPatientById } from "@/data/mock-patients";
+import { createEmptyPatientSession } from "@/lib/patient-form";
 
 interface StaffPatientDetailPageProps {
   params: Promise<{
@@ -14,11 +13,9 @@ export default async function StaffPatientDetailPage({
 }: StaffPatientDetailPageProps) {
   const { sessionId } = await params;
 
-  const patient = getMockPatientById(sessionId);
-
-  if (!patient) {
-    notFound();
-  }
+  const patient =
+    getMockPatientById(sessionId) ??
+    createEmptyPatientSession(sessionId, "inactive");
 
   return <PatientDetailClient initialPatient={patient} />;
 }

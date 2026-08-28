@@ -1,6 +1,7 @@
 import PatientSessionCard from "@/components/staff/patient-session-card";
 import StaffHeader from "@/components/staff/staff-header";
 import SummaryCard from "@/components/staff/summary-card";
+import Link from "next/link";
 
 import { mockPatients } from "@/data/mock-patients";
 
@@ -83,6 +84,20 @@ export default function StaffPage() {
               ))}
             </div>
           )}
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm leading-6 text-blue-900">
+          <p className="font-medium">How to open the Patient view</p>
+          <p className="mt-1 text-blue-800">
+            กด patient card เพื่อดู Session ID แล้วเปิด Patient Form ด้วย ID
+            เดียวกัน หรือกลับไปเลือกทั้งสองมุมมองจาก Demo Portal
+          </p>
+          <Link
+            href="/"
+            className="mt-3 inline-flex font-medium text-blue-700 underline underline-offset-4"
+          >
+            Open Demo Portal
+          </Link>
         </section>
       </main>
     </div>

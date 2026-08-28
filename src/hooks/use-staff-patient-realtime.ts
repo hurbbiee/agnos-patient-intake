@@ -25,6 +25,10 @@ export function useStaffPatientRealtime({
   useEffect(() => {
     const channel = RealtimeService.createPatientChannel(sessionId);
 
+    if (!channel) {
+      return;
+    }
+
     channel
       .on(
         "broadcast",
@@ -96,6 +100,7 @@ export function useStaffPatientRealtime({
   }, [sessionId]);
 
   return {
+    isRealtimeAvailable: RealtimeService.isConfigured(),
     patient,
   };
 }

@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 
 import { useFieldDebounce } from "@/hooks/use-field-debounce";
 import PatientForm from "@/components/patient/patient-form";
 import PatientReview from "@/components/patient/patient-review";
 import PatientSuccess from "@/components/patient/patient-success";
+import RealtimeNotice from "@/components/shared/realtime-notice";
 import { createEmptyPatientFormData } from "@/lib/patient-form";
 import { calculatePatientProgress } from "@/lib/patient-progress";
 import type { PatientFormData } from "@/types/patient";
@@ -28,8 +30,13 @@ export default function PatientClient({
   const [draftData, setDraftData] = useState(startingData);
   const [patientData, setPatientData] = useState<PatientFormData | null>(null);
   const latestDataRef = useRef(startingData);
-  const { markActivity, restartActivity, sendFieldUpdate, sendSubmitted } =
-    usePatientRealtime(sessionId);
+  const {
+    isRealtimeAvailable,
+    markActivity,
+    restartActivity,
+    sendFieldUpdate,
+    sendSubmitted,
+  } = usePatientRealtime(sessionId);
   const handleReview = (data: PatientFormData) => {
     latestDataRef.current = data;
     setDraftData(data);
@@ -126,20 +133,43 @@ export default function PatientClient({
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
-          <p className="text-lg font-semibold text-slate-900">AGNOS</p>
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <Link href="/" className="transition hover:opacity-70">
+            <p className="text-lg font-semibold text-slate-900">AGNOS</p>
+            <p className="text-xs text-slate-500">Patient Intake</p>
+          </Link>
 
-          <p className="text-xs text-slate-500">Patient Intake</p>
+          <div className="text-right">
+            <p className="text-xs text-slate-400">Session ID</p>
+            <p className="text-sm font-medium text-slate-700">{sessionId}</p>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <Link
+            href="/"
+            className="text-sm font-medium text-slate-500 transition hover:text-slate-900"
+          >
+            ← Back to Demo Portal
+          </Link>
+          <Link
+            href={`/staff/patient/${encodeURIComponent(sessionId)}`}
+            className="text-sm font-medium text-blue-600 transition hover:text-blue-700"
+          >
+            Open matching Staff View →
+          </Link>
+        </div>
+
+        {!isRealtimeAvailable && (
+          <div className="mb-6">
+            <RealtimeNotice isAvailable={isRealtimeAvailable} />
+          </div>
+        )}
+
         {step !== "success" && (
           <div className="mb-8">
-            <p className="text-sm font-medium text-blue-600">
-              Patient Information
-            </p>
-
             <h1 className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">
               {step === "form" ? "กรอกข้อมูลส่วนตัว" : "ตรวจสอบข้อมูล"}
             </h1>

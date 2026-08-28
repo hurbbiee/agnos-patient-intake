@@ -1,4 +1,8 @@
-import type { PatientFormData } from "@/types/patient";
+import type {
+  PatientFormData,
+  PatientSession,
+  PatientStatus,
+} from "@/types/patient";
 
 export function createEmptyPatientFormData(): PatientFormData {
   return {
@@ -15,5 +19,21 @@ export function createEmptyPatientFormData(): PatientFormData {
     emergencyContactName: "",
     emergencyContactRelationship: "",
     religion: "",
+  };
+}
+
+export function createEmptyPatientSession(
+  sessionId: string,
+  status: PatientStatus = "active",
+): PatientSession {
+  const now = new Date().toISOString();
+
+  return {
+    id: sessionId,
+    status,
+    progress: 0,
+    createdAt: now,
+    updatedAt: now,
+    data: createEmptyPatientFormData(),
   };
 }

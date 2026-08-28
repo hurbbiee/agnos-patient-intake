@@ -1,6 +1,9 @@
 import type { RealtimeChannel } from "@supabase/supabase-js";
 
-import { supabase } from "@/lib/supabase";
+import {
+  getSupabaseClient,
+  isSupabaseConfigured,
+} from "@/lib/supabase";
 
 import {
   RealtimeEvent,
@@ -22,8 +25,12 @@ function sendBroadcast<TPayload>(
 }
 
 export const RealtimeService = {
-  createPatientChannel(sessionId: string): RealtimeChannel {
-    return supabase.channel(`patient:${sessionId}`);
+  isConfigured() {
+    return isSupabaseConfigured;
+  },
+
+  createPatientChannel(sessionId: string): RealtimeChannel | null {
+    return getSupabaseClient()?.channel(`patient:${sessionId}`) ?? null;
   },
 
   async sendFieldUpdate(
@@ -48,6 +55,6 @@ export const RealtimeService = {
   },
 
   removeChannel(channel: RealtimeChannel) {
-    return supabase.removeChannel(channel);
+    return channel.unsubscribe();
   },
 };
